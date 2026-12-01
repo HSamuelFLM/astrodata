@@ -2,7 +2,7 @@
 
 Versão de desenvolvimento local do AstroData. O site identifica o signo zodiacal a partir da data de nascimento e apresenta informações detalhadas. Esta branch utiliza **SQLite via PDO**, sem exigir um servidor MySQL.
 
-> **Importante:** esta branch é destinada ao desenvolvimento local. Para publicar no InfinityFree, use a branch `main`, que utiliza MySQL/MariaDB. Não misture os arquivos de conexão das duas branches.
+ > A branch `main` é a única branch mantida e utiliza SQLite. A hospedagem precisa oferecer PDO_SQLite.
 
 ## Tecnologias
 
@@ -31,7 +31,7 @@ Versão de desenvolvimento local do AstroData. O site identifica o signo zodiaca
 ## Preparação inicial
 
 1. Baixe esta branch:
-   `local/sqlite-development`.
+   `main`.
 2. Confira se as extensões estão habilitadas:
    `php -m`
    e confirme que aparecem `pdo_sqlite` e `openssl`.
@@ -45,7 +45,7 @@ Versão de desenvolvimento local do AstroData. O site identifica o signo zodiaca
    O comando cria `config/seguranca.local.php` e mostra uma senha administrativa aleatória uma única vez. Guarde a senha e faça backup seguro desse arquivo: ele contém a chave para descriptografar os registros.
 7. Inicialize o banco pelo terminal:
    `php database/init.php`
-   Também é possível abrir `/database/init.php` no navegador e informar o token configurado.
+   No Apache, a inicialização web depende das regras de acesso e do token. O router de desenvolvimento bloqueia esse diretório; use a CLI.
 8. Inicie o servidor e acesse a página inicial.
 
 ## Executar com PHP embutido
@@ -93,7 +93,7 @@ O histórico é criptografado com AES-256-GCM. Guarde uma cópia segura de `conf
 
 ## Hospedagem
 
-Esta branch é exclusivamente para desenvolvimento local com SQLite. Para o site InfinityFree, faça checkout de `main`, que contém a configuração MySQL preparada para a hospedagem.
+A branch `main` utiliza SQLite. Hospedagens sem PDO_SQLite não são compatíveis; não há variante MySQL mantida.
 
 ## Páginas de erro personalizadas
 
