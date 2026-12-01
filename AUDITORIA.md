@@ -16,7 +16,7 @@
 - **Servidor PHP embutido:** `.htaccess` não é aplicado; inicie com `php -S localhost:8000 router.php` para negar diretórios privados e servir erros personalizados. Não use o servidor embutido para publicar na internet.
 - **Login administrativo:** limite de tentativas é por sessão e pode ser contornado com novos cookies. Em produção use limite por IP/usuário no servidor/reverse proxy e monitore tentativas.
 - **Dados pessoais:** são armazenadas datas de nascimento e horários de consulta, ainda que cifrados. Defina prazo de retenção e aviso de privacidade apropriados antes de publicar.
-- **SQLite:** não publique essa variante em hospedagens que não suportam `pdo_sqlite`; a branch de produção descrita no README usa MySQL.
+- **SQLite:** não publique essa variante em hospedagens que não suportam `pdo_sqlite`; a branch main utiliza SQLite e não há variante MySQL mantida.
 - **CDN/Fontes:** Bootstrap e Google Fonts exigem conexão à internet. Considere distribuição local e política CSP se for publicar.
 - **Instalação:** `database/init.php` oferece fluxo web por token. Em produção prefira CLI e impeça acesso HTTP ao inicializador.
 
