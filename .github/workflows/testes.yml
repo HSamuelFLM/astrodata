@@ -1,0 +1,24 @@
+name: Testes AstroData
+on: [push, pull_request]
+jobs:
+  php:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        php: ['8.2', '8.4']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, openssl
+      - name: Validar sintaxe
+        shell: bash
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Gerar credenciais de teste
+        run: php tools/gerar_credenciais.php
+      - name: Inicializar SQLite
+        run: php database/init.php
+      - name: Testar histórico e criptografia
+        run: php tests/integracao.php
