@@ -15,7 +15,13 @@ if ($private) {
 }
 $target = realpath(__DIR__ . $path);
 if ($path === '/') $target = __DIR__ . '/index.php';
-if ($target && str_starts_with($target, __DIR__ . '/') && is_file($target)) {
+$root = rtrim(str_replace('\\', '/', realpath(__DIR__) ?: __DIR__), '/');
+$normalized = $target ? str_replace('\\', '/', $target) : '';
+if (DIRECTORY_SEPARATOR === '\\') {
+    $root = strtolower($root);
+    $normalized = strtolower($normalized);
+}
+if ($target && str_starts_with($normalized, $root . '/') && is_file($target)) {
     return false;
 }
 require __DIR__ . '/404.php';
