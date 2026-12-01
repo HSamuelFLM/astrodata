@@ -1,7 +1,7 @@
 <?php
 /**
  * Conexão PDO com SQLite para desenvolvimento local.
- * Não use esta configuração na hospedagem InfinityFree: a branch main usa MySQL.
+ * A branch main utiliza SQLite; a hospedagem deve oferecer PDO_SQLite.
  */
 $localDatabaseConfig = [];
 $localDatabaseFile = __DIR__ . '/database.local.php';
